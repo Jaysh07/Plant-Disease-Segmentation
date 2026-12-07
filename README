@@ -1,0 +1,140 @@
+# Noise-Resistant Plant Disease Region Segmentation Using Adaptive Filtering and Superpixel-Based Image Processing
+
+## 1. Project Overview
+
+This project presents a plant disease region segmentation framework that combines image processing, superpixel segmentation and machine learning techniques to identify diseased regions in plant leaf images.
+
+The framework investigates different noise reduction and traditional segmentation techniques and proposes a SLIC superpixel-based Random Forest classification approach using colour and texture features.
+
+## 2. Objectives
+
+- Reduce Gaussian and salt-and-pepper noise in plant leaf images.
+- Investigate different image filtering techniques.
+- Compare traditional image segmentation methods.
+- Generate superpixels using SLIC.
+- Extract colour and texture features.
+- Classify healthy and diseased regions using Random Forest.
+- Evaluate segmentation performance using standard metrics.
+
+## 3. Dataset Description
+
+The project uses the **Leaf Disease Segmentation Masks** dataset.
+
+| Dataset Split | Number of Images |
+|---|---:|
+| Training | 411 |
+| Validation | 88 |
+| Testing | 89 |
+| **Total** | **588** |
+
+- Image size: 256 × 256 pixels
+- Each image has a corresponding ground-truth segmentation mask.
+- Diseased regions are treated as foreground, while healthy/background regions are treated as background.
+- Gaussian and salt-and-pepper noise are synthetically introduced for experimentation.
+
+## 4. Methodology
+
+The implementation consists of the following stages:
+
+1. Dataset loading and preprocessing.
+2. Gaussian and salt-and-pepper noise generation.
+3. Noise reduction using:
+   - Gaussian Filter
+   - Median Filter
+   - Bilateral Filter
+   - Adaptive Filtering
+4. Traditional segmentation using:
+   - K-Means
+   - Mean Shift
+   - Felzenszwalb Segmentation
+5. Region-based processing:
+   - Region Growing
+   - Connected Component Analysis
+6. SLIC superpixel generation.
+7. Colour and texture feature extraction.
+8. Random Forest classification.
+9. Segmentation performance evaluation.
+
+## 5. Feature Extraction
+
+A 17-dimensional feature vector is extracted from each superpixel.
+
+| Feature | Number of Features |
+|---|---:|
+| Mean RGB | 3 |
+| Mean HSV | 3 |
+| LBP Texture Histogram | 11 |
+| **Total** | **17** |
+
+Local Binary Pattern (LBP) is used to represent local texture information.
+
+## 6. Machine Learning Model
+
+The Random Forest classifier is used to classify superpixels into healthy and diseased regions.
+
+Main configuration:
+
+- Algorithm: Random Forest
+- Number of trees: 150
+- Class weighting: Balanced Subsample
+- Random state: 42
+- Disease overlap threshold: 10%
+
+## 7. Experimental Results
+
+The selected model was evaluated on 89 independent test images.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Mean IoU | 0.4057 |
+| Mean Dice Coefficient | 0.5351 |
+| Mean Pixel Accuracy | 82.77% |
+
+The validation experiment selected the 10% disease-overlap threshold based on its higher IoU and Dice scores compared with the 5% threshold.
+
+## 8. Technologies Used
+
+- Python
+- Jupyter Notebook
+- OpenCV
+- NumPy
+- Scikit-image
+- Scikit-learn
+- Matplotlib
+
+## 9. How to Run
+
+1. Download or clone the project repository.
+2. Download and extract the dataset.
+3. Open Jupyter Notebook.
+4. Open the project notebook.
+5. Update the dataset paths according to your local folder structure.
+6. Execute the notebook cells in sequence.
+7. Observe the generated filtering, segmentation and classification outputs.
+8. Review the evaluation metrics and visual results.
+
+## 10. Expected Outputs
+
+- Original plant leaf images.
+- Gaussian and salt-and-pepper noisy images.
+- Noise-reduced images.
+- K-Means, Mean Shift and Felzenszwalb segmentation outputs.
+- SLIC superpixel visualizations.
+- Random Forest segmentation predictions.
+- Ground-truth and predicted mask comparisons.
+- IoU, Dice coefficient and pixel accuracy results.
+
+## 11. Limitations
+
+- Small and scattered disease regions may be missed.
+- Similar colours between healthy and diseased tissues can affect classification.
+- Irregular lesion boundaries can reduce segmentation accuracy.
+- Performance may vary with illumination and image quality.
+
+## 12. Future Work
+
+Future improvements may include advanced feature extraction, adaptive segmentation strategies, deep learning-based segmentation and evaluation using larger plant disease datasets.
+
+
+
+**Implementation Environment:** Python – Jupyter Notebook
